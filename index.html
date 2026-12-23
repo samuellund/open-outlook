@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open Outlook</title>
+<p id="p" style="font:20px system-ui;text-align:center;margin-top:40vh">This link has no email in it.</p>
+<script>
+var m = /^#m=([\w=-]{20,400})$/.exec(decodeURIComponent(location.hash));
+if (m) {
+  var u = "ms-outlook://emails/message/open?restID=" + encodeURIComponent(m[1]);
+  var a = document.createElement("a");
+  a.href = u; a.textContent = "Open in Outlook";
+  document.getElementById("p").replaceChildren(a);
+  location.href = u;
+}
+</script>
